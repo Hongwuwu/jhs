@@ -7,7 +7,7 @@ import MessagesArea from './areas/MessagesArea.vue';
 import TaskDetail from './components/TaskDetail.vue';
 import PeopleArea from './areas/PeopleArea.vue';
 import ProfileEditor from './components/ProfileEditor.vue';
-import {profile,displayName} from './store.js';
+import {profile,displayName,invitationUnread} from './store.js';
 import EditDialog from './components/EditDialog.vue';
 // ref 保存会变化的页面状态。JS 中使用 .value，template 中直接使用变量名。
 const profileOpen=ref(false);const deleted=ref(null);let undoTimer;
@@ -19,7 +19,7 @@ const detail=ref(null);
 const editor=ref(null);
 const toast=ref('');let timer;
 const titles={workspace:'工作台',projects:'项目空间',messages:'消息中心',people:'好友与邀请'};
-const unread=computed(()=>state.messages.some(m=>m.to.includes(state.user)&&!m.read)||state.invites.some(i=>i.to===state.user&&!i.read));
+const unread=computed(()=>state.messages.some(m=>m.to.includes(state.user)&&!m.read)||state.invites.some(invitationUnread));
 function notify(text){toast.value=text;clearTimeout(timer);timer=setTimeout(()=>toast.value='',2600)}
 function selectProject(id){selected.value=id;page.value='projects'}
 function switchUser(){selected.value=projects.value[0]?.id;detail.value=null;editor.value=null;profileOpen.value=false}
